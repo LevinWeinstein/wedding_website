@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { searchGuests } from '../guestSearch';
 
 const RegretsBanner = ({ guests, SCRIPT_URL }) => {
   const [showRegretsForm, setShowRegretsForm] = useState(false);
@@ -8,11 +9,7 @@ const RegretsBanner = ({ guests, SCRIPT_URL }) => {
   const [regretsSubmitted, setRegretsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Require a fairly specific search (7+ characters) so the full guest list
-  // can't be discovered by typing a single letter.
-  const filteredRegrets = regretsSearch.length >= 7
-    ? guests.filter(g => g.Name.toLowerCase().includes(regretsSearch.toLowerCase()))
-    : [];
+  const { matches: filteredRegrets } = searchGuests(guests, regretsSearch);
 
   const handleSelectRegretGuest = (guest) => {
     const group = guests.filter(g => g.GroupID === guest.GroupID && guest.GroupID !== '');
@@ -88,7 +85,7 @@ const RegretsBanner = ({ guests, SCRIPT_URL }) => {
                   <input 
                     type="text" 
                     className="quick-no-input" 
-                    placeholder="Your name..."
+                    placeholder="Enter your first and last name…"
                     value={regretsSearch}
                     onChange={(e) => setRegretsSearch(e.target.value)}
                   />

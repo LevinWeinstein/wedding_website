@@ -160,6 +160,63 @@ body {
   text-transform: uppercase;
 }
 
+.travel-pane {
+  max-width: 40rem;
+  margin: 0 auto;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.travel-pane .section-title { margin-bottom: 1rem; }
+
+.travel-pane section {
+  border-top: 1px solid var(--border-color);
+  margin-top: 2rem;
+  padding-top: 2rem;
+}
+
+.travel-pane h3 {
+  font: 400 clamp(1.4rem, 5vw, 2rem)/1.6 var(--font-hand);
+  margin: 0;
+}
+
+.hotel-code strong {
+  display: block;
+  font-size: 1.4rem;
+  letter-spacing: 0.12em;
+  user-select: all;
+}
+
+.booking-steps {
+  max-width: 34rem;
+  margin: 1.5rem auto;
+  padding-left: 1.25rem;
+  text-align: left;
+}
+
+.booking-steps li + li { margin-top: 0.5rem; }
+
+.hotel-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.travel-pane a { color: inherit; }
+.hotel-links a:first-child {
+  background: var(--accent-olive);
+  color: white;
+  padding: 0.75rem 1.25rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.hotel-links a:hover { text-decoration: underline; }
+.travel-pane summary { cursor: pointer; }
+
 /* Story Pane */
 .story-pane {
   max-width: 900px;
@@ -370,7 +427,8 @@ body {
   font-family: var(--font-hand);
   font-size: 2.2rem;
   color: var(--text-olive);
-  margin-bottom: 1.5rem;
+  line-height: 1.1;
+  margin-bottom: 2px;
 }
 
 .radio-group-row {
@@ -438,6 +496,36 @@ body {
 .regrets-btn:hover {
   background: #a64d4d;
   color: white;
+}
+
+@media (min-width: 769px) {
+  .desktop-nav:has(+ .tab-content .home-welcome) {
+    margin-bottom: 1rem;
+  }
+}
+
+.home-welcome {
+  box-sizing: border-box;
+  max-width: 39rem;
+  margin: 0 auto 2.5rem;
+  padding: 1.5rem clamp(1rem, 4vw, 2.25rem);
+  background: rgb(255 250 244 / 24%);
+  border: 1px solid rgb(118 112 50 / 22%);
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgb(79 58 33 / 6%);
+  line-height: 1.8;
+}
+
+.home-welcome button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
 }
 
 .home-hero-actions {

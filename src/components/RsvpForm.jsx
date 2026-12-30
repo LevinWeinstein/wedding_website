@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { searchGuests } from '../guestSearch';
 
 const RsvpForm = ({ guests, isLoadingGuests, SCRIPT_URL }) => {
   const [rsvpSearch, setRsvpSearch] = useState('');
@@ -7,9 +8,7 @@ const RsvpForm = ({ guests, isLoadingGuests, SCRIPT_URL }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const filteredGuests = rsvpSearch.length >= 2
-    ? guests.filter(g => g.Name.toLowerCase().includes(rsvpSearch.toLowerCase()))
-    : [];
+  const { ready, matches: filteredGuests } = searchGuests(guests, rsvpSearch);
 
   const handleSelectGuest = (guest) => {
     const group = guests.filter(g => g.GroupID === guest.GroupID && guest.GroupID !== '');
@@ -71,7 +70,7 @@ const RsvpForm = ({ guests, isLoadingGuests, SCRIPT_URL }) => {
               <p>To RSVP, please search for your name below:</p>
               <input
                 type="text"
-                placeholder={isLoadingGuests ? "Loading guest list..." : "Enter your name..."}
+                placeholder={isLoadingGuests ? "Loading guest list..." : "Enter your first and last name…"}
                 className="rsvp-input"
                 value={rsvpSearch}
                 onChange={(e) => setRsvpSearch(e.target.value)}
@@ -90,7 +89,7 @@ const RsvpForm = ({ guests, isLoadingGuests, SCRIPT_URL }) => {
                   ))}
                 </div>
               )}
-              {rsvpSearch.length >= 2 && filteredGuests.length === 0 && !isLoadingGuests && (
+              {ready && filteredGuests.length === 0 && !isLoadingGuests && (
                 <p className="no-results">We couldn't find your name. Please try another variation or contact us!</p>
               )}
             </div>

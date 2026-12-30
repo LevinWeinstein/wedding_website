@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { searchGuests } from '../guestSearch';
 
 const KeepInTouch = ({ guests, setGuests, SCRIPT_URL }) => {
   const [showForm, setShowForm] = useState(false);
@@ -10,11 +11,7 @@ const KeepInTouch = ({ guests, setGuests, SCRIPT_URL }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  // Require a fairly specific search (7+ characters) so the full guest list
-  // can't be discovered by typing a single letter.
-  const filteredGuests = search.length >= 7
-    ? guests.filter(g => g.Name.toLowerCase().includes(search.toLowerCase()))
-    : [];
+  const { matches: filteredGuests } = searchGuests(guests, search);
 
   const handleSelectGuest = (guest) => {
     setSelectedGuest(guest);
@@ -94,7 +91,7 @@ const KeepInTouch = ({ guests, setGuests, SCRIPT_URL }) => {
               <input
                 type="text"
                 className="quick-no-input"
-                placeholder="Your name..."
+                placeholder="Enter your first and last name…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />

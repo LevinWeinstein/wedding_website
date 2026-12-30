@@ -6,16 +6,34 @@ import RsvpForm from './components/RsvpForm';
 import RegretsBanner from './components/RegretsBanner';
 import KeepInTouch from './components/KeepInTouch';
 
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyvr8it1UNDgrvQmKOEoAsiBmTtg_LSlYgdUsshkpYqnQv26Wf3yAjxkeOekIxuUrMeGA/exec';
+const SCRIPT_URL = import.meta.env.DEV ? '/sample-guests' : 'https://script.google.com/macros/s/AKfycbyvr8it1UNDgrvQmKOEoAsiBmTtg_LSlYgdUsshkpYqnQv26Wf3yAjxkeOekIxuUrMeGA/exec';
 
 // Set to true to show the RSVP tab and the RSVP hero button
-const SHOW_RSVP = false;
+const SHOW_RSVP = true;
 
 // Set to true to show the terracotta "Can't Attend? Let us know" banner on the Home page
-const SHOW_REGRETS = true;
+const SHOW_REGRETS = false;
 
 // Set to true to show the "Give us your email so we can keep in touch" banner on the Home page
-const SHOW_KEEP_IN_TOUCH = true;
+const SHOW_KEEP_IN_TOUCH = false;
+
+function BookingSteps({ code, rate, hasReservationsMenu }) {
+  return (
+    <>
+      <p className="hotel-code">Wedding code <strong>{code}</strong></p>
+      <ul className="booking-steps">
+        <li>{hasReservationsMenu
+          ? <>Click the <strong>Book a Room</strong> button in the middle of the page, or choose <strong>Reservations</strong> in the ☰ menu.</>
+          : <>Choose <strong>Book a Room</strong>.</>}
+        </li>
+        <li>Enter your dates and select <strong>Find a Room</strong>.</li>
+        <li>Under <strong>Add Code</strong>, choose <strong>Rate Access/Corporate Code</strong>.</li>
+        <li>Enter <strong>{code}</strong>, click <strong>Continue</strong>, then <strong>Add</strong>.</li>
+        <li>Select the <strong>{rate}</strong> rate.</li>
+      </ul>
+    </>
+  );
+}
 
 const App = () => {
   const [activeTab, setActiveTab] = useState('Home');
@@ -41,7 +59,7 @@ const App = () => {
         setIsLoadingGuests(false);
       });
 
-    const weddingDate = new Date('July 24, 2027 16:30:00').getTime();
+    const weddingDate = new Date('2027-07-24T16:00:00-07:00').getTime();
     const updateCountdown = () => {
       const now = new Date().getTime();
       const distance = weddingDate - now;
@@ -135,22 +153,6 @@ const App = () => {
           <div className="tab-content">
             {activeTab === 'Home' && (
               <div className="tab-pane home-pane">
-                <div className="home-info-grid">
-                  <div className="info-item">
-                    <h2 className="handwritten">July 24,<br />2027</h2>
-                  </div>
-                  <div className="divider"></div>
-                  <div className="info-item">
-                    <h2 className="handwritten">Mill Valley<br />California</h2>
-                  </div>
-                </div>
-
-                <div className="mobile-home-info">
-                  <h2 className="handwritten">July 24, 2027</h2>
-                  <div className="mobile-dot">•</div>
-                  <h2 className="handwritten">Mill Valley, California</h2>
-                </div>
-
                 {SHOW_REGRETS && (
                   <RegretsBanner guests={guests} SCRIPT_URL={SCRIPT_URL} />
                 )}
@@ -159,11 +161,9 @@ const App = () => {
                   <KeepInTouch guests={guests} setGuests={setGuests} SCRIPT_URL={SCRIPT_URL} />
                 )}
 
-                {SHOW_RSVP && (
-                  <div className="home-hero-actions">
-                    <button className="rsvp-hero-btn" onClick={() => setActiveTab('RSVP')}>RSVP</button>
-                  </div>
-                )}
+                <p className="home-welcome">
+                  This is the official website for the wedding of Katie Gutierrez and Levin Weinstein. Welcome! Please click around - especially on <button type="button" onClick={() => setActiveTab('Our Story')}>our story</button>. (It's really good!)
+                </p>
 
                 <div className="wedding-day-summary">
                   <h3>WEDDING DAY</h3>
@@ -171,11 +171,18 @@ const App = () => {
                   <hr className="summary-hr" />
                   <div className="ceremony-details">
                     <h4>CEREMONY & RECEPTION</h4>
+                    <p>Ceremony at 4:00 PM with reception to follow.</p>
                     <p>The Outdoor Art Club</p>
                     <p>1 West Blithedale Avenue, Mill Valley, CA, 94941, United States</p>
                   </div>
                   <hr className="summary-hr" />
                 </div>
+
+                {SHOW_RSVP && (
+                  <div className="home-hero-actions">
+                    <button className="rsvp-hero-btn" onClick={() => setActiveTab('RSVP')}>RSVP</button>
+                  </div>
+                )}
               </div>
             )}
 
@@ -215,7 +222,45 @@ const App = () => {
               </div>
             )}
 
-            {['Travel', 'Registry'].includes(activeTab) && (
+            {activeTab === 'Travel' && (
+              <div className="tab-pane travel-pane">
+                <h2 className="section-title">Where to stay</h2>
+                <p>We’ve arranged <strong>10% off the best available rate</strong> at two hotels in Mill Valley for our wedding weekend. Both require a two-night minimum on weekends. Rooms aren’t being held, so we recommend booking early.</p>
+
+                <section>
+                  <h3>Mill Valley Inn</h3>
+                  <p>If you’d like to walk to the wedding, the inn is a short stroll from the Outdoor Art Club, right by downtown Mill Valley’s cafés and shops.</p>
+                  <BookingSteps code="GUWE724" rate="Gutierrez-Weinstein Wedding" />
+                  <div className="hotel-links">
+                    <a href="https://millvalleyinn.com/" target="_blank" rel="noopener noreferrer">Book at Mill Valley Inn</a>
+                    <a href="tel:+14153896608">(415) 389-6608</a>
+                  </div>
+                  <details>
+                    <summary>Reservation details</summary>
+                    <p>Weekend stays require at least two nights. The wedding rate is subject to availability.</p>
+                    <p>The wedding rate is available for stays July 18–29, 2027.</p>
+                    <p>The inn charges the first night’s stay plus tax when you book. Cancel or make changes at least 14 days before arrival to avoid a penalty. To cancel, email <a href="mailto:mvicancellations@marinhotels.com">mvicancellations@marinhotels.com</a>. Later cancellations incur the full cost of the stay, including tax.</p>
+                  </details>
+                </section>
+
+                <section>
+                  <h3>Acqua Hotel</h3>
+                  <p>For a morning walk along the bay, we’d suggest Acqua. It’s a short drive from the Outdoor Art Club, with free parking, a hot breakfast and bikes to borrow.</p>
+                  <BookingSteps code="KGLW724" rate="Gutierrez-Weinstein" hasReservationsMenu />
+                  <div className="hotel-links">
+                    <a href="https://acquahotel.com/" target="_blank" rel="noopener noreferrer">Book at Acqua Hotel</a>
+                    <a href="tel:+14153889328">(415) 388-9328</a>
+                  </div>
+                  <details>
+                    <summary>Reservation details</summary>
+                    <p>Weekend stays require at least two nights. The wedding rate is subject to availability.</p>
+                    <p>The wedding rate is available for our wedding weekend and the six days on either side. There’s no booking deadline.</p>
+                  </details>
+                </section>
+              </div>
+            )}
+
+            {activeTab === 'Registry' && (
               <div className="tab-pane">
                 <h2 className="section-title">{activeTab}</h2>
                 <p className="text-center">Details coming soon...</p>
