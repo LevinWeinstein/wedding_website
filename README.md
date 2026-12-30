@@ -12,7 +12,7 @@ To try an RSVP, type **Alex** followed by a space and select **Alex Rivera**. Al
 
 | What to change | Where to start |
 | --- | --- |
-| Wedding details, hotels, links or visible forms | Edit [App.jsx](src/App.jsx). See the [update guide](architecture/maintenance.md) for the switches. |
+| Wedding details, hotels, links or visible forms | Edit [page content](src/pages/) or [form switches](src/config.js). See the [update guide](architecture/maintenance.md). |
 | Colors, spacing or mobile layout | Edit [App.css](src/App.css). See the [site map](architecture/overview.md). |
 | Guests, households or meal choices | Follow the [guest list guide](architecture/maintenance.md#manage-guests) and [RSVP notes](architecture/rsvp-system.md). |
 | Check a build or publish changes | Read the [testing and publishing guide](architecture/development.md). Pushing to `main` publishes the site automatically. |

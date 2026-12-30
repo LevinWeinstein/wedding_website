@@ -11,7 +11,7 @@ The command that built the page determines where replies go. A localhost address
 | `npm run preview` | Serves the existing build in `dist/` | A normal production build reads real guests and can submit real changes. |
 | Push to `main` | GitHub Actions builds and publishes the website | The published site uses the real Apps Script endpoint. |
 
-[App.jsx](../src/App.jsx) checks `import.meta.env.DEV`. In development it uses `/sample-guests`, served by the `local-rsvp-preview` middleware in [vite.config.js](../vite.config.js). A normal production build selects the Google Apps Script URL automatically. There is no manual switch to flip before publishing.
+[config.js](../src/config.js) checks `import.meta.env.DEV`. In development it uses `/sample-guests`, served by the `local-rsvp-preview` middleware in [vite.config.js](../vite.config.js). A normal production build selects the Google Apps Script URL automatically. There is no manual switch to flip before publishing.
 
 ## Try a change without touching the guest list
 
@@ -28,6 +28,7 @@ If you see real names, stop before submitting. Check the terminal command and br
 - Review [the RSVP limitations](rsvp-system.md#what-to-check-before-invitations), meal options, wedding details and form switches.
 - Run `git status --short` and `git diff --check`. Review new files as well as tracked edits. This repository tracks some dependencies, so check for incidental changes under `node_modules/`.
 - Run `npm run build`. Check the generated JavaScript in `dist/assets/` for the configured Apps Script URL. It should contain neither `/sample-guests` nor the fictional Rivera names. There is no automated test command in [package.json](../package.json).
+- Check that `dist/rsvp/index.html` and the other [page entries](overview.md#invitation-links) were generated. After deployment, open both `/rsvp` and `/rsvp/` directly and refresh without submitting a response.
 - Keep the work local until publishing is intentional. A local build does not publish anything.
 
 ## What happens when you publish?

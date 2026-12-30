@@ -82,6 +82,11 @@ body {
 }
 
 /* Navigation Tabs */
+.tab-nav a, .mobile-menu-links a, .rsvp-hero-btn {
+  text-decoration: none;
+}
+
+
 .tab-nav {
   display: flex;
   justify-content: center;
@@ -146,6 +151,7 @@ body {
 }
 
 .rsvp-hero-btn {
+  font-family: Arial, sans-serif;
   background: #707040;
   color: white;
   border: none;
@@ -516,7 +522,7 @@ body {
   line-height: 1.8;
 }
 
-.home-welcome button {
+.home-welcome a {
   background: none;
   border: 0;
   padding: 0;

@@ -2,16 +2,16 @@
 
 ## Change what guests see
 
-Open [App.jsx](../src/App.jsx) and search for the words you see on the page. Save and check the [development preview](development.md) on a phone-sized screen and a desktop.
+Open the matching file in [src/pages/](../src/pages/). The shared header and countdown live in [App.jsx](../src/App.jsx). Save and check the [development preview](development.md) on a phone-sized screen and a desktop.
 
 - **Wedding details.** The header has separate desktop and mobile date lines. The Wedding Day section has its own date, time and address. If the ceremony moves, also update `weddingDate` in the countdown. Its timestamp includes the California UTC offset for the event date.
 - **Hotels.** Search for the hotel name. Each `BookingSteps` call supplies the code and rate name. Change the code there once to update both appearances. The shared component controls the steps for both hotels. Acqua’s `hasReservationsMenu` option adds the alternative menu wording. Each hotel has separate links, phone numbers and reservation terms. Confirm changes with that hotel.
-- **Registry.** Search for `activeTab === 'Registry'` to replace the placeholder.
+- **Registry.** Replace the placeholder in [Registry.jsx](../src/pages/Registry.jsx).
 - **Photos.** The gallery uses numbered files under [public/images/gallery/](../public/images/gallery/). Check the starting number and count in `galleryPhotos` when adding files.
 
 ## Show or hide a form
 
-Edit the three independent switches near the top of [App.jsx](../src/App.jsx). Use lowercase `true` to show a feature and `false` to hide it.
+Edit the three independent switches in [config.js](../src/config.js). Use lowercase `true` to show a feature and `false` to hide it.
 
 | Switch | What guests see |
 | --- | --- |
